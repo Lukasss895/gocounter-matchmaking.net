@@ -25,7 +25,7 @@
 
         html, body {
             margin: 0;
-            padding: 0;
+            padding: 20px;
             min-height: 100vh;
             background-color: var(--bg-dark);
             background-image:
@@ -39,13 +39,17 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            overflow-y: scroll;
         }
 
+        /* Natvrdo pevná veľkosť okna ako War Games pre VŠETKY módy */
         .lobby {
-            width: 100%;
+            width: 1040px;
+            min-width: 1040px;
             max-width: 1040px;
             height: 660px;
+            min-height: 660px;
+            max-height: 660px;
             background: var(--panel-bg);
             backdrop-filter: blur(10px);
             border: 1px solid var(--border);
@@ -54,6 +58,7 @@
             flex-direction: column;
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .topbar {
@@ -190,29 +195,16 @@
             color: var(--accent);
         }
 
-        /* Identical card size across every mode */
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(5, 184px);
             gap: 12px;
             align-items: start;
-            min-height: 186px;
-        }
-        @media (max-width: 860px) {
-            .lobby {
-                height: auto;
-                min-height: 660px;
-            }
-            .desc-box {
-                height: auto;
-                overflow: visible;
-            }
-            .cards-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+            height: 186px;
+            flex-shrink: 0;
         }
         .map-card {
-            width: 100%;
+            width: 184px;
             height: 186px;
             background: rgba(24, 34, 49, 0.92);
             border: 1px solid rgba(255, 255, 255, 0.12);
