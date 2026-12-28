@@ -42,7 +42,6 @@
             padding: 20px;
         }
 
-        /* Panorama window frame */
         .lobby {
             width: 100%;
             max-width: 1040px;
@@ -57,7 +56,6 @@
             overflow: hidden;
         }
 
-        /* Top bar */
         .topbar {
             display: flex;
             align-items: stretch;
@@ -117,7 +115,6 @@
         }
         .close-btn:hover { background: rgba(255, 70, 70, 0.25); color: #fff; }
 
-        /* Mode tabs strip */
         .mode-tabs {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -144,7 +141,6 @@
             box-shadow: inset 0 -2px 0 #a8c7f0;
         }
 
-        /* Main body */
         .content {
             flex: 1;
             padding: 28px 34px 92px 34px;
@@ -155,7 +151,6 @@
         .screen { display: none; }
         .screen.active { display: flex; flex-direction: column; flex: 1; }
 
-        /* Mode description header */
         .desc-box {
             display: grid;
             grid-template-columns: 1.15fr 1fr;
@@ -189,13 +184,21 @@
             color: var(--accent);
         }
 
-        /* Cards row (angled slice banners like screenshot) */
+        /* Identical card size across every mode */
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 12px;
+            align-items: stretch;
+        }
+        @media (max-width: 860px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
         .map-card {
+            width: 100%;
+            height: 186px;
             background: rgba(24, 34, 49, 0.92);
             border: 1px solid rgba(255, 255, 255, 0.12);
             cursor: pointer;
@@ -203,6 +206,7 @@
             flex-direction: column;
             transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
             user-select: none;
+            overflow: hidden;
         }
         .map-card:hover {
             transform: translateY(-2px);
@@ -218,6 +222,7 @@
         }
         .slice-banner {
             height: 118px;
+            flex-shrink: 0;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 3px;
@@ -232,12 +237,14 @@
             border-right: 1px solid rgba(0, 0, 0, 0.65);
         }
         .card-footer {
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 12px;
+            padding: 10px 12px;
             background: linear-gradient(180deg, rgba(64, 86, 114, 0.55), rgba(33, 46, 66, 0.85));
-            min-height: 62px;
+            min-height: 68px;
+            gap: 8px;
         }
         .map-card.selected .card-footer {
             background: linear-gradient(180deg, rgba(95, 128, 168, 0.78), rgba(55, 76, 105, 0.95));
@@ -246,11 +253,17 @@
             font-size: 14px;
             font-weight: 700;
             color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .card-sub {
             font-size: 11px;
             color: var(--muted);
             margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .checkbox {
             width: 22px;
@@ -270,7 +283,6 @@
             border-color: #fff;
         }
 
-        /* Bottom action bar */
         .bottom-bar {
             position: absolute;
             left: 0;
@@ -306,7 +318,6 @@
             cursor: not-allowed;
         }
 
-        /* Secondary screens (Search / Found / Launch / Message) */
         .center-panel {
             margin: auto;
             width: 100%;
@@ -382,7 +393,6 @@
 </head>
 <body>
     <div class="lobby">
-        <!-- Top bar -->
         <div class="topbar">
             <div class="topbar-left">
                 <a class="back-link" href="https://lukasss895.github.io/go-counter.net/">&larr; Back to portal</a>
@@ -395,7 +405,6 @@
             </div>
         </div>
 
-        <!-- Mode tabs (matching screenshot layout in English) -->
         <div class="mode-tabs" id="mode-tabs">
             <button class="mode-tab" data-tab="deathmatch" type="button">Deathmatch</button>
             <button class="mode-tab active" data-tab="war_games" type="button">War Games</button>
@@ -405,7 +414,6 @@
         </div>
 
         <div class="content">
-            <!-- SCREEN 1: LOBBY SELECT -->
             <div id="screen-select" class="screen active">
                 <div class="desc-box">
                     <div>
@@ -423,7 +431,6 @@
                 </div>
             </div>
 
-            <!-- SCREEN 2: SEARCHING -->
             <div id="screen-search" class="screen">
                 <div class="center-panel">
                     <div class="spinner"></div>
@@ -435,7 +442,6 @@
                 </div>
             </div>
 
-            <!-- SCREEN 3: MATCH FOUND -->
             <div id="screen-found" class="screen">
                 <div class="center-panel found">
                     <h2>Match Found!</h2>
@@ -447,7 +453,6 @@
                 </div>
             </div>
 
-            <!-- SCREEN 4: LAUNCHING -->
             <div id="screen-launch" class="screen">
                 <div class="center-panel">
                     <h2>Joining the Match...</h2>
@@ -459,7 +464,6 @@
                 </div>
             </div>
 
-            <!-- SCREEN 5: MESSAGE -->
             <div id="screen-message" class="screen">
                 <div class="center-panel">
                     <h2 id="msg-title">Match Cancelled</h2>
@@ -471,7 +475,6 @@
     </div>
 
     <script>
-        /* =============== CONFIG =============== */
         var CONFIG = {
             appId: "4465480",
             searchMinSeconds: 10,
@@ -594,7 +597,6 @@
             }
         };
 
-        /* =============== AUDIO SYSTEM =============== */
         var audioMatchFound = new Audio("match_found.mp3");
         var audioLetsRoll = new Audio("lets_roll.mp3");
 
@@ -614,7 +616,6 @@
             } catch (e) {}
         }
 
-        /* =============== STATE =============== */
         var activeTab = "war_games";
         var selectedItem = null;
         var searchTimeout = null, searchTick = null, acceptTick = null;
@@ -660,7 +661,7 @@
                 card.innerHTML =
                     '<div class="slice-banner">' + slicesHtml + '</div>' +
                     '<div class="card-footer">' +
-                        '<div>' +
+                        '<div style="min-width:0;">' +
                             '<div class="card-title">' + item.label + '</div>' +
                             '<div class="card-sub">' + item.sub + '</div>' +
                         '</div>' +
@@ -776,7 +777,6 @@
             }, 600);
         }
 
-        // Tab switching
         document.querySelectorAll(".mode-tab").forEach(function (btn) {
             btn.addEventListener("click", function () {
                 activeTab = btn.getAttribute("data-tab");
@@ -800,7 +800,6 @@
         document.getElementById("btn-again").addEventListener("click", backToSelect);
         document.getElementById("btn-msg-back").addEventListener("click", backToSelect);
 
-        // Preselect Hide & Seek in War Games so it's immediately testable
         selectedItem = CONFIG.tabs.war_games.items[2];
         document.getElementById("btn-play").disabled = false;
         document.getElementById("select-hint").textContent = "Selected: " + selectedItem.label + " (" + selectedItem.sub + ")";
