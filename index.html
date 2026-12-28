@@ -7,8 +7,7 @@
     <style>
         :root {
             --bg-dark: #0f1620;
-            --panel-bg: rgba(20, 29, 43, 0.92);
-            --header-bg: #26354a;
+            --panel-bg: rgba(20, 29, 43, 0.94);
             --tab-active: #5a7496;
             --border: rgba(155, 185, 220, 0.22);
             --text: #dce6f2;
@@ -28,64 +27,51 @@
             padding: 0;
             width: 100%;
             height: 100%;
-            background-color: var(--bg-dark);
-            background-image:
-                radial-gradient(circle at 50% 35%, rgba(65, 95, 130, 0.35), rgba(8, 12, 18, 0.94)),
-                url('jOyiMr.webp');
-            background-size: cover;
-            background-position: center;
+            background: var(--bg-dark);
             color: var(--text);
             font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: stretch;
             overflow: hidden;
         }
 
-        /* Prispôsobí sa presne veľkosti iframe / okna bez orezávania */
         .lobby {
             width: 100%;
             height: 100%;
-            min-height: 440px;
             background: var(--panel-bg);
-            border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
         }
 
+        /* Compact top bar */
         .topbar {
             display: flex;
             align-items: stretch;
-            height: 40px;
-            background: rgba(12, 18, 28, 0.95);
+            height: 30px;
+            background: rgba(12, 18, 28, 0.96);
             border-bottom: 1px solid var(--border);
-            font-size: clamp(10px, 1.3vw, 13px);
+            font-size: 11px;
             font-weight: 600;
             flex-shrink: 0;
-            min-width: 0;
         }
         .topbar-left {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 0 12px;
+            gap: 8px;
+            padding: 0 8px;
             flex: 1;
             min-width: 0;
-            overflow: hidden;
         }
         .back-link {
             color: var(--muted);
             text-decoration: none;
-            font-size: clamp(10px, 1.1vw, 12px);
             white-space: nowrap;
         }
         .back-link:hover { color: #fff; }
         .brand-title {
             color: #fff;
-            letter-spacing: 0.6px;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -98,7 +84,7 @@
         .top-pill {
             display: flex;
             align-items: center;
-            padding: 0 clamp(8px, 1.8vw, 20px);
+            padding: 0 10px;
             background: var(--tab-active);
             color: #fff;
             border: none;
@@ -107,42 +93,40 @@
             white-space: nowrap;
         }
         .top-pill.secondary {
-            background: rgba(46, 65, 92, 0.72);
-            color: var(--text);
+            background: rgba(46, 65, 92, 0.75);
             border-left: 1px solid var(--border);
         }
         .close-btn {
-            width: 36px;
+            width: 28px;
             border: none;
             border-left: 1px solid var(--border);
             background: transparent;
             color: var(--muted);
-            font-size: 17px;
+            font-size: 15px;
             cursor: pointer;
         }
         .close-btn:hover { background: rgba(255, 70, 70, 0.25); color: #fff; }
 
+        /* 5 mode tabs */
         .mode-tabs {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            background: rgba(28, 40, 58, 0.88);
+            background: rgba(28, 40, 58, 0.9);
             border-bottom: 1px solid var(--border);
             flex-shrink: 0;
         }
         .mode-tab {
-            padding: clamp(8px, 1.2vh, 12px) 6px;
-            text-align: center;
-            font-size: clamp(11px, 1.45vw, 14px);
+            padding: 6px 4px;
+            font-size: 11px;
             font-weight: 600;
             color: var(--muted);
-            cursor: pointer;
-            border: none;
             background: transparent;
+            border: none;
             border-right: 1px solid rgba(255,255,255,0.06);
+            cursor: pointer;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            transition: background 0.15s, color 0.15s;
         }
         .mode-tab:last-child { border-right: none; }
         .mode-tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
@@ -152,9 +136,10 @@
             box-shadow: inset 0 -2px 0 #a8c7f0;
         }
 
+        /* Compact content area */
         .content {
             flex: 1;
-            padding: clamp(12px, 2.4vh, 24px) clamp(14px, 3vw, 32px) clamp(58px, 10vh, 78px) clamp(14px, 3vw, 32px);
+            padding: 10px 12px 46px 12px;
             display: flex;
             flex-direction: column;
             min-height: 0;
@@ -164,36 +149,36 @@
         .screen { display: none; }
         .screen.active { display: flex; flex-direction: column; flex: 1; height: 100%; min-height: 0; }
 
-        /* Pevná výška popisu na každom móde */
+        /* Same fixed height on every mode */
         .desc-box {
             display: grid;
             grid-template-columns: 1.15fr 1fr;
-            gap: clamp(12px, 2.5vw, 26px);
-            height: clamp(86px, 18vh, 122px);
+            gap: 12px;
+            height: 78px;
             flex-shrink: 0;
-            padding-bottom: 12px;
+            padding-bottom: 8px;
             border-bottom: 1px solid var(--border);
-            margin-bottom: clamp(12px, 2.6vh, 24px);
+            margin-bottom: 10px;
             overflow: hidden;
         }
         .desc-box h2 {
-            margin: 0 0 5px 0;
-            font-size: clamp(13px, 1.7vw, 16px);
+            margin: 0 0 3px 0;
+            font-size: 12px;
             font-weight: 700;
             color: #fff;
         }
         .desc-box p {
             margin: 0;
-            font-size: clamp(11px, 1.35vw, 13.5px);
-            line-height: 1.4;
+            font-size: 10.5px;
+            line-height: 1.32;
             color: #b7c8dc;
         }
         .desc-bullets {
             list-style: none;
-            margin: clamp(10px, 2.2vh, 22px) 0 0 0;
+            margin: 14px 0 0 0;
             padding: 0;
-            font-size: clamp(10.5px, 1.3vw, 13px);
-            line-height: 1.55;
+            font-size: 10px;
+            line-height: 1.4;
             color: #9cb0c9;
         }
         .desc-bullets li::before {
@@ -201,75 +186,63 @@
             color: var(--accent);
         }
 
-        /* Vždy 5 stĺpcov rovnakej veľkosti bez ohľadu na počet kariet v móde */
+        /* Always 5 equal cards on every mode */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: clamp(6px, 1.1vw, 12px);
-            align-items: stretch;
-            height: clamp(138px, 31vh, 198px);
+            gap: 6px;
+            height: 118px;
             flex-shrink: 0;
         }
         .map-card {
-            width: 100%;
-            height: 100%;
             min-width: 0;
-            background: rgba(24, 34, 49, 0.92);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            height: 100%;
+            background: rgba(24, 34, 49, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             cursor: pointer;
             display: flex;
             flex-direction: column;
-            transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
-            user-select: none;
             overflow: hidden;
-        }
-        .map-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(168, 199, 240, 0.55);
+            user-select: none;
         }
         .map-card.selected {
             border-color: #9ec5f8;
-            box-shadow: 0 0 0 1px #9ec5f8, 0 8px 20px rgba(0, 0, 0, 0.45);
+            box-shadow: inset 0 0 0 1px #9ec5f8;
         }
         .map-card.disabled {
             opacity: 0.45;
             cursor: not-allowed;
         }
         .slice-banner {
-            flex: 1 1 auto;
-            min-height: 64px;
+            flex: 1;
+            min-height: 0;
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 2px;
-            padding: 3px;
+            padding: 2px;
             background: #0b1018;
             overflow: hidden;
         }
         .slice {
             transform: skewX(-14deg) scale(1.15);
-            background-size: cover;
-            background-position: center;
             border-right: 1px solid rgba(0, 0, 0, 0.65);
         }
         .card-footer {
+            height: 40px;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 8px 9px;
-            background: linear-gradient(180deg, rgba(64, 86, 114, 0.55), rgba(33, 46, 66, 0.85));
-            height: clamp(48px, 9.5vh, 66px);
-            flex-shrink: 0;
-            gap: 6px;
-            min-width: 0;
+            gap: 4px;
+            padding: 4px 6px;
+            background: linear-gradient(180deg, rgba(64, 86, 114, 0.6), rgba(33, 46, 66, 0.9));
         }
         .map-card.selected .card-footer {
-            background: linear-gradient(180deg, rgba(95, 128, 168, 0.78), rgba(55, 76, 105, 0.95));
+            background: linear-gradient(180deg, rgba(95, 128, 168, 0.8), rgba(55, 76, 105, 0.95));
         }
-        .card-text {
-            min-width: 0;
-        }
+        .card-text { min-width: 0; }
         .card-title {
-            font-size: clamp(11px, 1.35vw, 14px);
+            font-size: 10.5px;
             font-weight: 700;
             color: #fff;
             white-space: nowrap;
@@ -277,140 +250,118 @@
             text-overflow: ellipsis;
         }
         .card-sub {
-            font-size: clamp(9.5px, 1.05vw, 11px);
+            font-size: 9px;
             color: var(--muted);
-            margin-top: 2px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .checkbox {
-            width: clamp(16px, 2.2vw, 22px);
-            height: clamp(16px, 2.2vw, 22px);
+            width: 15px;
+            height: 15px;
             flex-shrink: 0;
             background: rgba(12, 18, 28, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(11px, 1.4vw, 14px);
+            font-size: 10px;
             color: #fff;
             font-weight: 700;
         }
         .map-card.selected .checkbox {
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.2);
             border-color: #fff;
         }
 
+        /* Bottom bar */
         .bottom-bar {
             position: absolute;
             left: 0;
             right: 0;
             bottom: 0;
-            height: clamp(50px, 10vh, 72px);
-            padding: 0 clamp(14px, 3vw, 32px);
+            height: 40px;
+            padding: 0 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            background: linear-gradient(180deg, transparent, rgba(8, 12, 18, 0.94) 42%);
+            gap: 8px;
+            background: rgba(10, 15, 23, 0.95);
+            border-top: 1px solid var(--border);
         }
         .status-text {
-            font-size: clamp(11px, 1.3vw, 13px);
+            font-size: 10.5px;
             color: var(--muted);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .btn-go {
-            width: clamp(140px, 28vw, 290px);
-            height: clamp(34px, 6.2vh, 44px);
+            width: 150px;
+            height: 28px;
             flex-shrink: 0;
             border: 1px solid rgba(130, 235, 170, 0.45);
             background: var(--green-btn);
             color: #e9fff2;
-            font-size: clamp(12px, 1.5vw, 15px);
+            font-size: 11.5px;
             font-weight: 700;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
             cursor: pointer;
-            transition: background 0.15s;
         }
         .btn-go:hover:not(:disabled) { background: var(--green-btn-hover); }
         .btn-go:disabled { opacity: 0.42; cursor: not-allowed; }
 
+        /* Secondary panels */
         .center-panel {
             margin: auto;
-            width: min(94%, 560px);
-            background: rgba(12, 19, 30, 0.94);
+            width: 92%;
+            max-width: 420px;
+            background: rgba(12, 19, 30, 0.95);
             border: 1px solid var(--border);
-            padding: clamp(18px, 3.5vh, 34px) clamp(16px, 3vw, 28px);
+            padding: 16px;
             text-align: center;
         }
-        .center-panel.found {
-            border-color: var(--green-bright);
-            box-shadow: 0 0 35px rgba(67, 209, 122, 0.25);
-        }
+        .center-panel.found { border-color: var(--green-bright); }
+        .center-panel h2 { margin: 0 0 6px 0; font-size: 15px; }
         .spinner {
-            width: 34px;
-            height: 34px;
-            margin: 0 auto 12px auto;
-            border: 4px solid rgba(255,255,255,0.14);
+            width: 24px;
+            height: 24px;
+            margin: 0 auto 8px auto;
+            border: 3px solid rgba(255,255,255,0.15);
             border-top-color: var(--accent);
             border-radius: 50%;
             animation: spin 0.9s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
-        .timer {
-            font-size: clamp(28px, 6vh, 44px);
-            font-weight: 700;
-            color: var(--green-bright);
-            margin: 10px 0;
-            font-variant-numeric: tabular-nums;
-        }
-        .accept-bar {
-            width: 100%;
-            height: 8px;
-            background: rgba(255,255,255,0.12);
-            margin: 14px 0 18px 0;
-        }
-        .accept-bar-fill {
-            height: 100%;
-            width: 100%;
-            background: var(--green-bright);
-            transition: width 1s linear;
-        }
+        .timer { font-size: 28px; font-weight: 700; color: var(--green-bright); margin: 8px 0; }
+        .accept-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.12); margin: 10px 0 12px 0; }
+        .accept-bar-fill { height: 100%; width: 100%; background: var(--green-bright); transition: width 1s linear; }
         .btn {
             border: 1px solid var(--border);
             background: rgba(46, 65, 92, 0.85);
             color: #fff;
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 10px 22px;
+            padding: 7px 14px;
             cursor: pointer;
-            margin: 4px;
+            margin: 3px;
         }
-        .btn:hover { background: rgba(74, 104, 148, 0.95); }
-        .btn-accept {
-            background: var(--green-btn);
-            border-color: var(--green-bright);
-            font-size: 16px;
-            padding: 13px 44px;
-        }
+        .btn-accept { background: var(--green-btn); border-color: var(--green-bright); font-size: 13px; padding: 9px 28px; }
         .cmd-box {
             background: rgba(0, 0, 0, 0.55);
             border: 1px solid var(--border);
-            padding: 10px;
-            margin: 12px 0;
+            padding: 7px;
+            margin: 8px 0;
             color: var(--danger);
             font-family: Consolas, monospace;
-            font-size: 13px;
+            font-size: 11px;
             word-break: break-all;
             user-select: all;
         }
-        .warn { color: var(--warn); font-size: 12px; }
-        .muted { color: var(--muted); font-size: 12.5px; }
+        .warn { color: var(--warn); font-size: 11px; margin: 6px 0; }
+        .muted { color: var(--muted); font-size: 11px; margin: 4px 0; }
     </style>
 </head>
 <body>
@@ -421,7 +372,7 @@
                 <span class="brand-title">Find a Match</span>
             </div>
             <div class="topbar-tabs">
-                <button class="top-pill" type="button" onclick="backToSelect()">Official Servers</button>
+                <button class="top-pill" type="button" onclick="backToSelect()">Servers</button>
                 <button class="top-pill secondary" type="button" onclick="backToSelect()">GO:COUNTER</button>
                 <button class="close-btn" type="button" title="Back to modes" onclick="backToSelect()">&times;</button>
             </div>
@@ -459,8 +410,8 @@
                     <h2>Searching for a server...</h2>
                     <p class="muted" id="search-mode">Mode: -</p>
                     <div class="timer" id="search-timer">00:00</div>
-                    <p class="muted">Please wait, you will be asked to accept the match.</p>
-                    <button class="btn" id="btn-cancel" type="button">Cancel Search</button>
+                    <p class="muted">Please wait, you will be asked to accept.</p>
+                    <button class="btn" id="btn-cancel" type="button">Cancel</button>
                 </div>
             </div>
 
@@ -477,12 +428,11 @@
 
             <div id="screen-launch" class="screen">
                 <div class="center-panel">
-                    <h2>Joining the Match...</h2>
-                    <p class="muted">Starting the game and connecting to the server.</p>
-                    <p class="warn">If the game did not start automatically, open the console (<b>~</b>) and paste (already copied):</p>
+                    <h2>Joining Match...</h2>
+                    <p class="warn">Console (<b>~</b>) paste (already copied):</p>
                     <div class="cmd-box" id="cmd-box">connect</div>
-                    <button class="btn" id="btn-copy" type="button">Copy Command Again</button>
-                    <button class="btn" id="btn-again" type="button">Back to Modes</button>
+                    <button class="btn" id="btn-copy" type="button">Copy Again</button>
+                    <button class="btn" id="btn-again" type="button">Modes</button>
                 </div>
             </div>
 
@@ -490,7 +440,7 @@
                 <div class="center-panel">
                     <h2 id="msg-title">Match Cancelled</h2>
                     <p class="muted" id="msg-text"></p>
-                    <button class="btn" id="btn-msg-back" type="button">Back to Modes</button>
+                    <button class="btn" id="btn-msg-back" type="button">Modes</button>
                 </div>
             </div>
         </div>
@@ -505,115 +455,46 @@
             tabs: {
                 deathmatch: {
                     label: "Deathmatch",
-                    desc: "Fast-paced free-for-all or team combat with instant respawns and bonus weapon rotation.",
-                    bullets: [
-                        "Warm up your aim with zero downtime between engagements.",
-                        "Select any available server card below and press GO."
-                    ],
+                    desc: "Fast-paced combat with instant respawns and bonus weapon rotation.",
+                    bullets: ["Zero downtime between engagements.", "Select a card and press GO."],
                     items: [
-                        {
-                            key: "dm_ffa",
-                            label: "Deathmatch",
-                            sub: "Coming soon",
-                            addr: "ADRESA_DM",
-                            slices: ["#394b63", "#586f8c", "#2d3b4e", "#6d594c", "#425873"]
-                        }
+                        { key: "dm_ffa", label: "Deathmatch", sub: "Coming soon", addr: "ADRESA_DM", slices: ["#394b63", "#586f8c", "#2d3b4e", "#6d594c", "#425873"] }
                     ]
                 },
                 war_games: {
                     label: "War Games",
-                    desc: "War has never been this fun! Don't be thrown by altered rules and dominate your enemies! When the shooting stops, vote on what to play next!",
-                    bullets: [
-                        "Each War Game features its own distinct ruleset.",
-                        "Check the loading screen or scoreboard for specific mode details."
-                    ],
+                    desc: "War has never been this fun! Don't be thrown by altered rules and dominate your enemies!",
+                    bullets: ["Each War Game has its own ruleset.", "Check loading screen for details."],
                     items: [
-                        {
-                            key: "arms_race",
-                            label: "Arms Race",
-                            sub: "Coming soon",
-                            addr: "ADRESA_AR",
-                            slices: ["#456178", "#7c6753", "#384d5e", "#8a7862", "#51697d"]
-                        },
-                        {
-                            key: "demolition",
-                            label: "Demolition",
-                            sub: "Coming soon",
-                            addr: "ADRESA_DEMO",
-                            slices: ["#6c5d4c", "#495d70", "#84725c", "#3a4959", "#5c6c7a"]
-                        },
-                        {
-                            key: "hns",
-                            label: "Hide & Seek",
-                            sub: "5 min · Knife & Nades",
-                            addr: "147.185.221.26:49062",
-                            slices: ["#3e5c4d", "#6d5846", "#35495e", "#7d6854", "#47695a"]
-                        },
-                        {
-                            key: "bunny_hop",
-                            label: "Bunny Hop",
-                            sub: "Coming soon",
-                            addr: "ADRESA_BHOP",
-                            slices: ["#4c6e8c", "#7d8b99", "#3c5770", "#9aa6b2", "#5b7d9c"]
-                        },
-                        {
-                            key: "surf",
-                            label: "Surf",
-                            sub: "Coming soon",
-                            addr: "ADRESA_SURF",
-                            slices: ["#697c8f", "#8a6d55", "#4f657a", "#9c8268", "#5d748a"]
-                        }
+                        { key: "arms_race", label: "Arms Race", sub: "Coming soon", addr: "ADRESA_AR", slices: ["#456178", "#7c6753", "#384d5e", "#8a7862", "#51697d"] },
+                        { key: "demolition", label: "Demolition", sub: "Coming soon", addr: "ADRESA_DEMO", slices: ["#6c5d4c", "#495d70", "#84725c", "#3a4959", "#5c6c7a"] },
+                        { key: "hns", label: "Hide & Seek", sub: "5 min · Knife", addr: "147.185.221.26:49062", slices: ["#3e5c4d", "#6d5846", "#35495e", "#7d6854", "#47695a"] },
+                        { key: "bunny_hop", label: "Bunny Hop", sub: "Coming soon", addr: "ADRESA_BHOP", slices: ["#4c6e8c", "#7d8b99", "#3c5770", "#9aa6b2", "#5b7d9c"] },
+                        { key: "surf", label: "Surf", sub: "Coming soon", addr: "ADRESA_SURF", slices: ["#697c8f", "#8a6d55", "#4f657a", "#9c8268", "#5d748a"] }
                     ]
                 },
                 casual: {
                     label: "Casual",
                     desc: "Relaxed objective play with armor and defusal kits provided automatically.",
-                    bullets: [
-                        "Friendly fire is disabled for a smoother public experience.",
-                        "Pick a mode card below to queue."
-                    ],
+                    bullets: ["Friendly fire is disabled.", "Pick a mode card to queue."],
                     items: [
-                        {
-                            key: "retakes",
-                            label: "Retakes",
-                            sub: "5v5 · GO:COUNTER",
-                            addr: "147.185.221.214:33187",
-                            slices: ["#3e526b", "#78624e", "#4b6380", "#615144", "#35475c"]
-                        }
+                        { key: "retakes", label: "Retakes", sub: "5v5 · GO:COUNTER", addr: "147.185.221.214:33187", slices: ["#3e526b", "#78624e", "#4b6380", "#615144", "#35475c"] }
                     ]
                 },
                 wingman: {
                     label: "Wingman",
                     desc: "Two-versus-two bomb defusal matches on compact single-site maps.",
-                    bullets: [
-                        "Short, intense rounds focused on duo coordination.",
-                        "Click the card to check it, then press GO."
-                    ],
+                    bullets: ["Short rounds for duo play.", "Click the card, then press GO."],
                     items: [
-                        {
-                            key: "wingman",
-                            label: "Wingman",
-                            sub: "2v2 · GO:COUNTER",
-                            addr: "147.185.221.213:6469",
-                            slices: ["#3c526e", "#705c49", "#4f6987", "#5c4d3e", "#384b63"]
-                        }
+                        { key: "wingman", label: "Wingman", sub: "2v2 · GO:COUNTER", addr: "147.185.221.213:6469", slices: ["#3c526e", "#705c49", "#4f6987", "#5c4d3e", "#384b63"] }
                     ]
                 },
                 competitive: {
                     label: "Competitive",
                     desc: "Classic 5v5 tactical bomb defusal with full economy rules.",
-                    bullets: [
-                        "128-tick community server connection.",
-                        "Select Competitive and click GO to search."
-                    ],
+                    bullets: ["128-tick community server.", "Select and click GO to search."],
                     items: [
-                        {
-                            key: "competitive",
-                            label: "Competitive",
-                            sub: "5v5 · 128 tick",
-                            addr: "147.185.221.215:40471",
-                            slices: ["#2f455e", "#695847", "#3f5b7a", "#52463a", "#2b3d52"]
-                        }
+                        { key: "competitive", label: "Competitive", sub: "5v5 · 128 tick", addr: "147.185.221.215:40471", slices: ["#2f455e", "#695847", "#3f5b7a", "#52463a", "#2b3d52"] }
                     ]
                 }
             }
@@ -623,41 +504,27 @@
         var audioLetsRoll = new Audio("lets_roll.mp3");
 
         function playMatchFound() {
-            try {
-                audioLetsRoll.pause(); audioLetsRoll.currentTime = 0;
-                audioMatchFound.pause(); audioMatchFound.currentTime = 0;
-                audioMatchFound.play();
-            } catch (e) {}
+            try { audioLetsRoll.pause(); audioLetsRoll.currentTime = 0; audioMatchFound.pause(); audioMatchFound.currentTime = 0; audioMatchFound.play(); } catch (e) {}
         }
-
         function playLetsRoll() {
-            try {
-                audioMatchFound.pause(); audioMatchFound.currentTime = 0;
-                audioLetsRoll.pause(); audioLetsRoll.currentTime = 0;
-                audioLetsRoll.play();
-            } catch (e) {}
+            try { audioMatchFound.pause(); audioMatchFound.currentTime = 0; audioLetsRoll.pause(); audioLetsRoll.currentTime = 0; audioLetsRoll.play(); } catch (e) {}
         }
 
         var activeTab = "war_games";
         var selectedItem = null;
         var searchTimeout = null, searchTick = null, acceptTick = null;
 
-        function isReady(item) {
-            return item.addr.indexOf("ADRESA") === -1;
-        }
-
+        function isReady(item) { return item.addr.indexOf("ADRESA") === -1; }
         function show(id) {
             var screens = document.getElementsByClassName("screen");
             for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
             document.getElementById(id).classList.add("active");
         }
-
         function pad(n) { return (n < 10 ? "0" : "") + n; }
 
         function renderTab() {
             var tab = CONFIG.tabs[activeTab];
             document.getElementById("tab-desc").textContent = tab.desc;
-
             var ul = document.getElementById("tab-bullets");
             ul.innerHTML = "";
             tab.bullets.forEach(function (b) {
@@ -668,33 +535,25 @@
 
             var grid = document.getElementById("cards-grid");
             grid.innerHTML = "";
-
             tab.items.forEach(function (item) {
                 var ready = isReady(item);
                 var isSel = selectedItem && selectedItem.key === item.key;
                 var card = document.createElement("div");
                 card.className = "map-card" + (ready ? "" : " disabled") + (isSel ? " selected" : "");
-
-                var slicesHtml = item.slices.map(function (c, idx) {
-                    var grad = "linear-gradient(160deg," + c + ",rgba(10,15,24,0.85))";
-                    return '<div class="slice" style="background:' + grad + '" data-i="' + idx + '"></div>';
+                var slicesHtml = item.slices.map(function (c) {
+                    return '<div class="slice" style="background:linear-gradient(160deg,' + c + ',rgba(10,15,24,0.85))"></div>';
                 }).join("");
-
                 card.innerHTML =
                     '<div class="slice-banner">' + slicesHtml + '</div>' +
                     '<div class="card-footer">' +
-                        '<div class="card-text">' +
-                            '<div class="card-title">' + item.label + '</div>' +
-                            '<div class="card-sub">' + item.sub + '</div>' +
-                        '</div>' +
+                        '<div class="card-text"><div class="card-title">' + item.label + '</div><div class="card-sub">' + item.sub + '</div></div>' +
                         '<div class="checkbox">' + (isSel ? "✓" : "") + '</div>' +
                     '</div>';
-
                 if (ready) {
                     card.addEventListener("click", function () {
                         selectedItem = item;
                         document.getElementById("btn-play").disabled = false;
-                        document.getElementById("select-hint").textContent = "Selected: " + item.label + " (" + item.sub + ")";
+                        document.getElementById("select-hint").textContent = "Selected: " + item.label;
                         renderTab();
                     });
                 }
@@ -702,59 +561,40 @@
             });
         }
 
-        function clearTimers() {
-            clearTimeout(searchTimeout);
-            clearInterval(searchTick);
-            clearInterval(acceptTick);
-        }
-
-        function backToSelect() {
-            clearTimers();
-            show("screen-select");
-        }
+        function clearTimers() { clearTimeout(searchTimeout); clearInterval(searchTick); clearInterval(acceptTick); }
+        function backToSelect() { clearTimers(); show("screen-select"); }
 
         function startSearch() {
             if (!selectedItem) return;
             clearTimers();
             document.getElementById("search-mode").textContent = "Mode: " + selectedItem.label;
             show("screen-search");
-
             var duration = Math.round(CONFIG.searchMinSeconds + Math.random() * (CONFIG.searchMaxSeconds - CONFIG.searchMinSeconds));
             var started = Date.now();
             var timerEl = document.getElementById("search-timer");
             timerEl.textContent = "00:00";
-
             searchTick = setInterval(function () {
                 var s = Math.floor((Date.now() - started) / 1000);
                 timerEl.textContent = pad(Math.floor(s / 60)) + ":" + pad(s % 60);
             }, 250);
-
-            searchTimeout = setTimeout(function () {
-                clearInterval(searchTick);
-                matchFound();
-            }, duration * 1000);
+            searchTimeout = setTimeout(function () { clearInterval(searchTick); matchFound(); }, duration * 1000);
         }
 
         function matchFound() {
             document.getElementById("found-mode").textContent = "Mode: " + selectedItem.label;
             show("screen-found");
             playMatchFound();
-
             var left = CONFIG.acceptSeconds;
             var fill = document.getElementById("accept-fill");
             var txt = document.getElementById("accept-left");
             fill.style.width = "100%";
             txt.textContent = "You have " + left + " seconds to accept.";
-
             clearInterval(acceptTick);
             acceptTick = setInterval(function () {
                 left--;
                 fill.style.width = Math.max(0, (left / CONFIG.acceptSeconds) * 100) + "%";
                 txt.textContent = "You have " + Math.max(left, 0) + " seconds to accept.";
-                if (left <= 0) {
-                    clearInterval(acceptTick);
-                    showMessage("Match Expired", "You did not accept in time. Search again when you are ready.");
-                }
+                if (left <= 0) { clearInterval(acceptTick); showMessage("Match Expired", "You did not accept in time."); }
             }, 1000);
         }
 
@@ -768,21 +608,11 @@
         }
 
         function copyText(text) {
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text);
-                    return;
-                }
-            } catch (e) {}
+            try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text); return; } } catch (e) {}
             try {
                 var ta = document.createElement("textarea");
-                ta.value = text;
-                ta.style.position = "fixed";
-                ta.style.opacity = "0";
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand("copy");
-                document.body.removeChild(ta);
+                ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+                document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
             } catch (e) {}
         }
 
@@ -793,18 +623,13 @@
             document.getElementById("cmd-box").textContent = cmd;
             copyText(cmd);
             show("screen-launch");
-
-            setTimeout(function () {
-                window.location.href = "steam://run/" + CONFIG.appId + "//+connect%20" + selectedItem.addr;
-            }, 600);
+            setTimeout(function () { window.location.href = "steam://run/" + CONFIG.appId + "//+connect%20" + selectedItem.addr; }, 600);
         }
 
         document.querySelectorAll(".mode-tab").forEach(function (btn) {
             btn.addEventListener("click", function () {
                 activeTab = btn.getAttribute("data-tab");
-                document.querySelectorAll(".mode-tab").forEach(function (b) {
-                    b.classList.toggle("active", b === btn);
-                });
+                document.querySelectorAll(".mode-tab").forEach(function (b) { b.classList.toggle("active", b === btn); });
                 renderTab();
             });
         });
@@ -812,19 +637,14 @@
         document.getElementById("btn-play").addEventListener("click", startSearch);
         document.getElementById("btn-cancel").addEventListener("click", backToSelect);
         document.getElementById("btn-accept").addEventListener("click", accept);
-        document.getElementById("btn-decline").addEventListener("click", function () {
-            playLetsRoll();
-            showMessage("Match Declined", "You declined the match.");
-        });
-        document.getElementById("btn-copy").addEventListener("click", function () {
-            copyText(document.getElementById("cmd-box").textContent);
-        });
+        document.getElementById("btn-decline").addEventListener("click", function () { playLetsRoll(); showMessage("Match Declined", "You declined the match."); });
+        document.getElementById("btn-copy").addEventListener("click", function () { copyText(document.getElementById("cmd-box").textContent); });
         document.getElementById("btn-again").addEventListener("click", backToSelect);
         document.getElementById("btn-msg-back").addEventListener("click", backToSelect);
 
         selectedItem = CONFIG.tabs.war_games.items[2];
         document.getElementById("btn-play").disabled = false;
-        document.getElementById("select-hint").textContent = "Selected: " + selectedItem.label + " (" + selectedItem.sub + ")";
+        document.getElementById("select-hint").textContent = "Selected: " + selectedItem.label;
         renderTab();
     </script>
 </body>
