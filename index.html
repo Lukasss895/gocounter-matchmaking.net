@@ -45,8 +45,8 @@
         }
 
         .lobby {
-            width: 1040px;
-            height: 660px;
+            width: 965px;
+            height: 850px;
             margin: auto;
             flex-shrink: 0;
             background: var(--panel-bg);
@@ -161,11 +161,11 @@
             display: grid;
             grid-template-columns: 1.15fr 1fr;
             gap: 28px;
-            height: 122px;
+            height: 136px;
             flex-shrink: 0;
             padding-bottom: 20px;
             border-bottom: 1px solid var(--border);
-            margin-bottom: 26px;
+            margin-bottom: 28px;
             overflow: hidden;
         }
         .desc-box h2 {
@@ -195,15 +195,15 @@
 
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(5, 184px);
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 12px;
             align-items: start;
-            height: 186px;
+            height: 210px;
             flex-shrink: 0;
         }
         .map-card {
-            width: 184px;
-            height: 186px;
+            width: 100%;
+            height: 210px;
             background: rgba(24, 34, 49, 0.96);
             border: 1px solid rgba(255, 255, 255, 0.14);
             cursor: pointer;
@@ -223,7 +223,7 @@
             cursor: not-allowed;
         }
         .slice-banner {
-            height: 118px;
+            height: 138px;
             flex-shrink: 0;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -245,7 +245,7 @@
             justify-content: space-between;
             padding: 10px 12px;
             background: linear-gradient(180deg, rgba(64, 86, 114, 0.6), rgba(33, 46, 66, 0.9));
-            min-height: 68px;
+            min-height: 72px;
             gap: 8px;
         }
         .map-card.selected .card-footer {
@@ -447,11 +447,10 @@
     <script>
         function fitLobby() {
             var lobby = document.getElementById("lobby");
-            var baseW = 1040;
-            var baseH = 660;
+            var baseW = 965;
+            var baseH = 850;
             var boxW = document.documentElement.clientWidth || window.innerWidth;
             var boxH = document.documentElement.clientHeight || window.innerHeight;
-            /* Presné prispôsobenie oknu s malým 2% okrajom, aby sa nikdy neorezal rám */
             var scale = Math.min(boxW / baseW, boxH / baseH) * 0.98;
             if ("zoom" in lobby.style) {
                 lobby.style.zoom = scale;
