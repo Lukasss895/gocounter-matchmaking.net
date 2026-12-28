@@ -5,355 +5,622 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GO:COUNTER - Matchmaking</title>
     <style>
-        body {
-            background-image: url('jOyiMr.webp');
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            background-color: #0b0f14;
-            color: #bdcbf4;
-            font-family: 'Courier New', Courier, monospace;
+        :root {
+            --bg-dark: #0f1620;
+            --panel-bg: rgba(20, 29, 43, 0.88);
+            --header-bg: #26354a;
+            --tab-active: #5a7496;
+            --border: rgba(155, 185, 220, 0.22);
+            --text: #dce6f2;
+            --muted: #8fa4bd;
+            --accent: #6da4e8;
+            --green-btn: #3a7652;
+            --green-btn-hover: #468d63;
+            --green-bright: #43d17a;
+            --warn: #f39c12;
+            --danger: #ff7675;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
             margin: 0;
             padding: 0;
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 50% 35%, rgba(65, 95, 130, 0.35), rgba(8, 12, 18, 0.92)),
+                url('jOyiMr.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            padding: 20px;
         }
-        .container {
+
+        /* Panorama window frame */
+        .lobby {
             width: 100%;
-            max-width: 800px;
-            background: rgba(11, 19, 31, 0.85);
-            padding: 40px;
-            border: 2px solid #253654;
-            box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.9);
-            text-align: center;
-            box-sizing: border-box;
+            max-width: 1040px;
+            min-height: 660px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
         }
-        h1 {
-            color: #4a90e2;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-top: 0;
-            margin-bottom: 5px;
-            font-size: 28px;
-        }
-        .subtitle {
-            color: #7084a3;
-            margin-top: 0;
-            margin-bottom: 25px;
+
+        /* Top bar */
+        .topbar {
+            display: flex;
+            align-items: stretch;
+            height: 44px;
+            background: rgba(12, 18, 28, 0.92);
+            border-bottom: 1px solid var(--border);
             font-size: 13px;
+            font-weight: 600;
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0 16px;
+            flex: 1;
         }
         .back-link {
-            display: inline-block;
-            color: #4a90e2;
+            color: var(--muted);
             text-decoration: none;
-            font-weight: bold;
-            font-size: 13px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
+            font-size: 12px;
+            letter-spacing: 0.4px;
         }
         .back-link:hover { color: #fff; }
+        .brand-title {
+            color: #fff;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+        .topbar-tabs {
+            display: flex;
+            align-items: stretch;
+        }
+        .top-pill {
+            display: flex;
+            align-items: center;
+            padding: 0 22px;
+            background: var(--tab-active);
+            color: #fff;
+            border: none;
+            font: inherit;
+            cursor: pointer;
+        }
+        .top-pill.secondary {
+            background: rgba(46, 65, 92, 0.65);
+            color: var(--text);
+            border-left: 1px solid var(--border);
+        }
+        .close-btn {
+            width: 44px;
+            border: none;
+            border-left: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .close-btn:hover { background: rgba(255, 70, 70, 0.25); color: #fff; }
+
+        /* Mode tabs strip */
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            background: rgba(28, 40, 58, 0.85);
+            border-bottom: 1px solid var(--border);
+        }
+        .mode-tab {
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            transition: background 0.15s, color 0.15s;
+        }
+        .mode-tab:last-child { border-right: none; }
+        .mode-tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .mode-tab.active {
+            background: var(--tab-active);
+            color: #fff;
+            box-shadow: inset 0 -2px 0 #a8c7f0;
+        }
+
+        /* Main body */
+        .content {
+            flex: 1;
+            padding: 28px 34px 92px 34px;
+            display: flex;
+            flex-direction: column;
+        }
 
         .screen { display: none; }
-        .screen.active { display: block; }
+        .screen.active { display: flex; flex-direction: column; flex: 1; }
 
-        /* Mode cards */
-        .modes {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-bottom: 25px;
+        /* Mode description header */
+        .desc-box {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 26px;
         }
-        .mode {
-            flex: 1 1 200px;
-            max-width: 240px;
-            background: rgba(5, 8, 13, 0.9);
-            border: 2px solid #253654;
-            border-left: 3px solid #4a90e2;
-            padding: 18px 14px;
+        .desc-box h2 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .desc-box p {
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #b7c8dc;
+        }
+        .desc-bullets {
+            list-style: none;
+            margin: 24px 0 0 0;
+            padding: 0;
+            font-size: 13px;
+            line-height: 1.65;
+            color: #9cb0c9;
+        }
+        .desc-bullets li::before {
+            content: "• ";
+            color: var(--accent);
+        }
+
+        /* Cards row (angled slice banners like screenshot) */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 12px;
+        }
+        .map-card {
+            background: rgba(24, 34, 49, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             cursor: pointer;
-            text-align: left;
-            transition: border-color 0.2s, background 0.2s;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+            user-select: none;
         }
-        .mode:hover { border-color: #4a90e2; }
-        .mode.selected {
-            border-color: #00ff00;
-            border-left-color: #00ff00;
-            background: rgba(0, 255, 0, 0.05);
+        .map-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(168, 199, 240, 0.55);
         }
-        .mode.disabled {
+        .map-card.selected {
+            border-color: #9ec5f8;
+            box-shadow: 0 0 0 1px #9ec5f8, 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+        .map-card.disabled {
             opacity: 0.45;
             cursor: not-allowed;
         }
-        .mode.disabled:hover { border-color: #253654; }
-        .mode h3 {
-            margin: 0 0 6px 0;
+        .slice-banner {
+            height: 118px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3px;
+            padding: 4px;
+            background: #0b1018;
+            overflow: hidden;
+        }
+        .slice {
+            transform: skewX(-14deg) scale(1.15);
+            background-size: cover;
+            background-position: center;
+            border-right: 1px solid rgba(0, 0, 0, 0.65);
+        }
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 12px;
+            background: linear-gradient(180deg, rgba(64, 86, 114, 0.55), rgba(33, 46, 66, 0.85));
+            min-height: 62px;
+        }
+        .map-card.selected .card-footer {
+            background: linear-gradient(180deg, rgba(95, 128, 168, 0.78), rgba(55, 76, 105, 0.95));
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: 700;
             color: #fff;
-            font-size: 16px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
         }
-        .mode p {
-            margin: 0;
-            font-size: 12px;
-            color: #7084a3;
-            line-height: 1.5;
-        }
-        .mode .tag {
-            display: inline-block;
-            margin-top: 8px;
+        .card-sub {
             font-size: 11px;
-            color: #f39c12;
+            color: var(--muted);
+            margin-top: 2px;
         }
-        .mode .tag.new {
-            color: #00ff00;
-            font-weight: bold;
-            letter-spacing: 1px;
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            background: rgba(12, 18, 28, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            font-weight: 700;
+        }
+        .map-card.selected .checkbox {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: #fff;
         }
 
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            border: 1px solid #4a90e2;
-            background: #1b4965;
-            color: #fff;
-            font-family: inherit;
-            font-weight: bold;
-            font-size: 15px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 14px 40px;
-            cursor: pointer;
-            transition: background 0.2s;
+        /* Bottom action bar */
+        .bottom-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 76px;
+            padding: 0 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(180deg, transparent, rgba(8, 12, 18, 0.92) 45%);
         }
-        .btn:hover { background: #256a94; }
-        .btn:disabled {
-            opacity: 0.4;
+        .status-text {
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .btn-go {
+            min-width: 290px;
+            height: 44px;
+            border: 1px solid rgba(130, 235, 170, 0.45);
+            background: var(--green-btn);
+            color: #e9fff2;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .btn-go:hover:not(:disabled) { background: var(--green-btn-hover); }
+        .btn-go:disabled {
+            opacity: 0.42;
             cursor: not-allowed;
         }
-        .btn-play {
-            background: #2e7d32;
-            border-color: #00ff00;
-        }
-        .btn-play:hover { background: #3b9a40; }
-        .btn-accept {
-            background: #2e7d32;
-            border-color: #00ff00;
-            font-size: 20px;
-            padding: 18px 70px;
-        }
-        .btn-accept:hover { background: #3b9a40; }
-        .btn-cancel {
-            background: transparent;
-            border-color: #7084a3;
-            color: #bdcbf4;
-            padding: 10px 28px;
-            font-size: 13px;
-        }
-        .btn-cancel:hover { background: rgba(255, 255, 255, 0.08); }
 
-        /* Searching */
-        .panel {
-            background: rgba(5, 8, 13, 0.9);
-            border-left: 3px solid #4a90e2;
-            padding: 30px 20px;
-            margin-bottom: 20px;
+        /* Secondary screens (Search / Found / Launch / Message) */
+        .center-panel {
+            margin: auto;
+            width: 100%;
+            max-width: 580px;
+            background: rgba(12, 19, 30, 0.92);
+            border: 1px solid var(--border);
+            padding: 36px 30px;
+            text-align: center;
         }
-        .panel h2 {
-            margin: 0 0 8px 0;
-            color: #fff;
-            font-size: 18px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .panel p { margin: 6px 0; font-size: 14px; color: #7084a3; }
-        .timer {
-            font-size: 44px;
-            font-weight: bold;
-            color: #00ff00;
-            margin: 14px 0;
-            letter-spacing: 3px;
+        .center-panel.found {
+            border-color: var(--green-bright);
+            box-shadow: 0 0 35px rgba(67, 209, 122, 0.25);
         }
         .spinner {
-            width: 34px;
-            height: 34px;
-            margin: 0 auto 10px auto;
-            border: 4px solid #253654;
-            border-top-color: #4a90e2;
+            width: 38px;
+            height: 38px;
+            margin: 0 auto 14px auto;
+            border: 4px solid rgba(255,255,255,0.14);
+            border-top-color: var(--accent);
             border-radius: 50%;
-            animation: spin 1s linear infinite;
+            animation: spin 0.9s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* Match found */
-        .found-panel {
-            border-left-color: #00ff00;
-            animation: pulse 1.2s ease-in-out infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 0, 0.15); }
-            50% { box-shadow: 0 0 28px rgba(0, 255, 0, 0.45); }
+        .timer {
+            font-size: 46px;
+            font-weight: 700;
+            color: var(--green-bright);
+            margin: 14px 0;
+            font-variant-numeric: tabular-nums;
         }
         .accept-bar {
             width: 100%;
             height: 8px;
-            background: #253654;
+            background: rgba(255,255,255,0.12);
             margin: 18px 0 22px 0;
         }
         .accept-bar-fill {
             height: 100%;
             width: 100%;
-            background: #00ff00;
+            background: var(--green-bright);
             transition: width 1s linear;
         }
-
-        /* Command fallback */
+        .btn {
+            border: 1px solid var(--border);
+            background: rgba(46, 65, 92, 0.85);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 26px;
+            cursor: pointer;
+            margin: 6px;
+        }
+        .btn:hover { background: rgba(74, 104, 148, 0.95); }
+        .btn-accept {
+            background: var(--green-btn);
+            border-color: var(--green-bright);
+            font-size: 18px;
+            padding: 16px 56px;
+        }
         .cmd-box {
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid #253654;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid var(--border);
             padding: 12px;
             margin: 14px 0;
-            font-size: 14px;
-            color: #ff7675;
-            word-break: break-all;
+            color: var(--danger);
+            font-family: Consolas, monospace;
             user-select: all;
         }
-        .hint {
-            font-size: 12px;
-            color: #7084a3;
-            line-height: 1.6;
-        }
-        .warn { color: #f39c12; }
+        .warn { color: var(--warn); font-size: 13px; }
+        .muted { color: var(--muted); font-size: 13px; }
     </style>
 </head>
 <body>
-
-    <div class="container">
-        <a class="back-link" href="https://lukasss895.github.io/go-counter.net/">&larr; Back to portal</a>
-        <h1>GO:COUNTER Matchmaking</h1>
-        <p class="subtitle">Pick a mode and press play.</p>
-
-        <!-- SCREEN 1: MODE SELECT -->
-        <div id="screen-select" class="screen active">
-            <div class="modes" id="modes"></div>
-            <button class="btn btn-play" id="btn-play" disabled>Play</button>
-            <p class="hint" id="select-hint">Select a mode first.</p>
+    <div class="lobby">
+        <!-- Top bar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <a class="back-link" href="https://lukasss895.github.io/go-counter.net/">&larr; Back to portal</a>
+                <span class="brand-title">Find a Match</span>
+            </div>
+            <div class="topbar-tabs">
+                <button class="top-pill" type="button" onclick="backToSelect()">Official Servers</button>
+                <button class="top-pill secondary" type="button" onclick="backToSelect()">GO:COUNTER</button>
+                <button class="close-btn" type="button" title="Back to modes" onclick="backToSelect()">&times;</button>
+            </div>
         </div>
 
-        <!-- SCREEN 2: SEARCHING -->
-        <div id="screen-search" class="screen">
-            <div class="panel">
-                <div class="spinner"></div>
-                <h2>Searching for a server...</h2>
-                <p id="search-mode">Mode: -</p>
-                <div class="timer" id="search-timer">00:00</div>
-                <p>Please wait, you will be asked to accept the match.</p>
-            </div>
-            <button class="btn btn-cancel" id="btn-cancel">Cancel search</button>
+        <!-- Mode tabs (matching screenshot layout in English) -->
+        <div class="mode-tabs" id="mode-tabs">
+            <button class="mode-tab" data-tab="deathmatch" type="button">Deathmatch</button>
+            <button class="mode-tab active" data-tab="war_games" type="button">War Games</button>
+            <button class="mode-tab" data-tab="casual" type="button">Casual</button>
+            <button class="mode-tab" data-tab="wingman" type="button">Wingman</button>
+            <button class="mode-tab" data-tab="competitive" type="button">Competitive</button>
         </div>
 
-        <!-- SCREEN 3: MATCH FOUND -->
-        <div id="screen-found" class="screen">
-            <div class="panel found-panel">
-                <h2>Match found!</h2>
-                <p id="found-mode">Mode: -</p>
-                <div class="accept-bar"><div class="accept-bar-fill" id="accept-fill"></div></div>
-                <button class="btn btn-accept" id="btn-accept">Accept</button>
-                <p id="accept-left" class="hint" style="margin-top:16px;">You have 20 seconds to accept.</p>
-            </div>
-            <button class="btn btn-cancel" id="btn-decline">Decline</button>
-        </div>
+        <div class="content">
+            <!-- SCREEN 1: LOBBY SELECT -->
+            <div id="screen-select" class="screen active">
+                <div class="desc-box">
+                    <div>
+                        <h2>Game Mode Description:</h2>
+                        <p id="tab-desc"></p>
+                    </div>
+                    <ul class="desc-bullets" id="tab-bullets"></ul>
+                </div>
 
-        <!-- SCREEN 4: LAUNCHING -->
-        <div id="screen-launch" class="screen">
-            <div class="panel">
-                <h2>Joining the match...</h2>
-                <p>Starting the game and connecting to the server.</p>
-                <p class="warn" style="margin-top:14px;">If the game did not start by itself, open the console (<b>~</b>) and paste this command (already copied):</p>
-                <div class="cmd-box" id="cmd-box">connect</div>
-                <button class="btn btn-cancel" id="btn-copy">Copy command again</button>
-            </div>
-            <button class="btn btn-cancel" id="btn-again">Back to modes</button>
-        </div>
+                <div class="cards-grid" id="cards-grid"></div>
 
-        <!-- SCREEN 5: MESSAGE (declined / expired) -->
-        <div id="screen-message" class="screen">
-            <div class="panel">
-                <h2 id="msg-title">Match cancelled</h2>
-                <p id="msg-text"></p>
+                <div class="bottom-bar">
+                    <div class="status-text" id="select-hint">Select a mode to continue.</div>
+                    <button class="btn-go" id="btn-play" type="button" disabled>GO</button>
+                </div>
             </div>
-            <button class="btn" id="btn-msg-back">Back to modes</button>
+
+            <!-- SCREEN 2: SEARCHING -->
+            <div id="screen-search" class="screen">
+                <div class="center-panel">
+                    <div class="spinner"></div>
+                    <h2>Searching for a server...</h2>
+                    <p class="muted" id="search-mode">Mode: -</p>
+                    <div class="timer" id="search-timer">00:00</div>
+                    <p class="muted">Please wait, you will be asked to accept the match.</p>
+                    <button class="btn" id="btn-cancel" type="button">Cancel Search</button>
+                </div>
+            </div>
+
+            <!-- SCREEN 3: MATCH FOUND -->
+            <div id="screen-found" class="screen">
+                <div class="center-panel found">
+                    <h2>Match Found!</h2>
+                    <p class="muted" id="found-mode">Mode: -</p>
+                    <div class="accept-bar"><div class="accept-bar-fill" id="accept-fill"></div></div>
+                    <button class="btn btn-accept" id="btn-accept" type="button">Accept</button>
+                    <p class="muted" id="accept-left">You have 20 seconds to accept.</p>
+                    <button class="btn" id="btn-decline" type="button">Decline</button>
+                </div>
+            </div>
+
+            <!-- SCREEN 4: LAUNCHING -->
+            <div id="screen-launch" class="screen">
+                <div class="center-panel">
+                    <h2>Joining the Match...</h2>
+                    <p class="muted">Starting the game and connecting to the server.</p>
+                    <p class="warn">If the game did not start automatically, open the console (<b>~</b>) and paste (already copied):</p>
+                    <div class="cmd-box" id="cmd-box">connect</div>
+                    <button class="btn" id="btn-copy" type="button">Copy Command Again</button>
+                    <button class="btn" id="btn-again" type="button">Back to Modes</button>
+                </div>
+            </div>
+
+            <!-- SCREEN 5: MESSAGE -->
+            <div id="screen-message" class="screen">
+                <div class="center-panel">
+                    <h2 id="msg-title">Match Cancelled</h2>
+                    <p class="muted" id="msg-text"></p>
+                    <button class="btn" id="btn-msg-back" type="button">Back to Modes</button>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        /* =============== CONFIG: edit here =============== */
+        /* =============== CONFIG =============== */
         var CONFIG = {
             appId: "4465480",
             searchMinSeconds: 10,
             searchMaxSeconds: 30,
             acceptSeconds: 20,
-            modes: {
-                competitive: {
-                    label: "Competitive",
-                    desc: "5v5 &middot; 128 tick",
-                    addr: "147.185.221.215:40471"
+            tabs: {
+                deathmatch: {
+                    label: "Deathmatch",
+                    desc: "Fast-paced free-for-all or team combat with instant respawns and bonus weapon rotation.",
+                    bullets: [
+                        "Warm up your aim with zero downtime between engagements.",
+                        "Select any available server card below and press GO."
+                    ],
+                    items: [
+                        {
+                            key: "dm_ffa",
+                            label: "Deathmatch",
+                            sub: "Coming soon",
+                            addr: "ADRESA_DM",
+                            slices: ["#394b63", "#586f8c", "#2d3b4e", "#6d594c", "#425873"]
+                        }
+                    ]
+                },
+                war_games: {
+                    label: "War Games",
+                    desc: "War has never been this fun! Don't be thrown by altered rules and dominate your enemies! When the shooting stops, vote on what to play next!",
+                    bullets: [
+                        "Each War Game features its own distinct ruleset.",
+                        "Check the loading screen or scoreboard for specific mode details."
+                    ],
+                    items: [
+                        {
+                            key: "arms_race",
+                            label: "Arms Race",
+                            sub: "Coming soon",
+                            addr: "ADRESA_AR",
+                            slices: ["#456178", "#7c6753", "#384d5e", "#8a7862", "#51697d"]
+                        },
+                        {
+                            key: "demolition",
+                            label: "Demolition",
+                            sub: "Coming soon",
+                            addr: "ADRESA_DEMO",
+                            slices: ["#6c5d4c", "#495d70", "#84725c", "#3a4959", "#5c6c7a"]
+                        },
+                        {
+                            key: "hns",
+                            label: "Hide & Seek",
+                            sub: "5 min · Knife & Nades",
+                            addr: "147.185.221.26:49062",
+                            slices: ["#3e5c4d", "#6d5846", "#35495e", "#7d6854", "#47695a"]
+                        },
+                        {
+                            key: "bunny_hop",
+                            label: "Bunny Hop",
+                            sub: "Coming soon",
+                            addr: "ADRESA_BHOP",
+                            slices: ["#4c6e8c", "#7d8b99", "#3c5770", "#9aa6b2", "#5b7d9c"]
+                        },
+                        {
+                            key: "surf",
+                            label: "Surf",
+                            sub: "Coming soon",
+                            addr: "ADRESA_SURF",
+                            slices: ["#697c8f", "#8a6d55", "#4f657a", "#9c8268", "#5d748a"]
+                        }
+                    ]
+                },
+                casual: {
+                    label: "Casual",
+                    desc: "Relaxed objective play with armor and defusal kits provided automatically.",
+                    bullets: [
+                        "Friendly fire is disabled for a smoother public experience.",
+                        "Pick a mode card below to queue."
+                    ],
+                    items: [
+                        {
+                            key: "retakes",
+                            label: "Retakes",
+                            sub: "5v5 · GO:COUNTER",
+                            addr: "147.185.221.214:33187",
+                            slices: ["#3e526b", "#78624e", "#4b6380", "#615144", "#35475c"]
+                        }
+                    ]
                 },
                 wingman: {
                     label: "Wingman",
-                    desc: "2v2 &middot; GO:COUNTER",
-                    addr: "147.185.221.213:6469"
+                    desc: "Two-versus-two bomb defusal matches on compact single-site maps.",
+                    bullets: [
+                        "Short, intense rounds focused on duo coordination.",
+                        "Click the card to check it, then press GO."
+                    ],
+                    items: [
+                        {
+                            key: "wingman",
+                            label: "Wingman",
+                            sub: "2v2 · GO:COUNTER",
+                            addr: "147.185.221.213:6469",
+                            slices: ["#3c526e", "#705c49", "#4f6987", "#5c4d3e", "#384b63"]
+                        }
+                    ]
                 },
-                retakes: {
-                    label: "Retakes",
-                    desc: "5V5 GO:COUNTER",
-                    addr: "147.185.221.214:33187"
-                },
-                hns: {
-                    label: "Hide & Seek",
-                    desc: "5 min &middot; Knife &amp; Nades",
-                    addr: "147.185.221.26:49062",
-                    badge: "new"
+                competitive: {
+                    label: "Competitive",
+                    desc: "Classic 5v5 tactical bomb defusal with full economy rules.",
+                    bullets: [
+                        "128-tick community server connection.",
+                        "Select Competitive and click GO to search."
+                    ],
+                    items: [
+                        {
+                            key: "competitive",
+                            label: "Competitive",
+                            sub: "5v5 · 128 tick",
+                            addr: "147.185.221.215:40471",
+                            slices: ["#2f455e", "#695847", "#3f5b7a", "#52463a", "#2b3d52"]
+                        }
+                    ]
                 }
             }
         };
-        /* ================================================= */
 
-        /* =============== AUDIO SYSTEM (GLOBÁLNE) ========== */
+        /* =============== AUDIO SYSTEM =============== */
         var audioMatchFound = new Audio("match_found.mp3");
         var audioLetsRoll = new Audio("lets_roll.mp3");
 
         function playMatchFound() {
             try {
-                audioLetsRoll.pause();
-                audioLetsRoll.currentTime = 0;
-                audioMatchFound.pause();
-                audioMatchFound.currentTime = 0;
+                audioLetsRoll.pause(); audioLetsRoll.currentTime = 0;
+                audioMatchFound.pause(); audioMatchFound.currentTime = 0;
                 audioMatchFound.play();
-            } catch (e) { console.log("Audio error:", e); }
+            } catch (e) {}
         }
 
         function playLetsRoll() {
             try {
-                audioMatchFound.pause();
-                audioMatchFound.currentTime = 0;
-                audioLetsRoll.pause();
-                audioLetsRoll.currentTime = 0;
+                audioMatchFound.pause(); audioMatchFound.currentTime = 0;
+                audioLetsRoll.pause(); audioLetsRoll.currentTime = 0;
                 audioLetsRoll.play();
-            } catch (e) { console.log("Audio error:", e); }
+            } catch (e) {}
         }
-        /* ================================================= */
 
-        var selectedMode = null;
-        var searchTimeout = null;
-        var searchTick = null;
-        var acceptTick = null;
+        /* =============== STATE =============== */
+        var activeTab = "war_games";
+        var selectedItem = null;
+        var searchTimeout = null, searchTick = null, acceptTick = null;
 
-        function isReady(mode) {
-            return mode.addr.indexOf("ADRESA") === -1;
+        function isReady(item) {
+            return item.addr.indexOf("ADRESA") === -1;
         }
 
         function show(id) {
@@ -364,37 +631,52 @@
 
         function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-        function buildModes() {
-            var box = document.getElementById("modes");
-            box.innerHTML = "";
-            Object.keys(CONFIG.modes).forEach(function (key) {
-                var m = CONFIG.modes[key];
-                var ready = isReady(m);
-                var div = document.createElement("div");
-                div.className = "mode" + (ready ? "" : " disabled");
-                div.setAttribute("data-key", key);
-                var tagHtml = "";
-                if (!ready) {
-                    tagHtml = "<span class=\"tag\">Coming soon</span>";
-                } else if (m.badge) {
-                    tagHtml = "<span class=\"tag new\">" + m.badge + "</span>";
-                }
-                div.innerHTML = "<h3>" + m.label + "</h3><p>" + m.desc + "</p>" + tagHtml;
-                if (ready) {
-                    div.addEventListener("click", function () { selectMode(key); });
-                }
-                box.appendChild(div);
-            });
-        }
+        function renderTab() {
+            var tab = CONFIG.tabs[activeTab];
+            document.getElementById("tab-desc").textContent = tab.desc;
 
-        function selectMode(key) {
-            selectedMode = key;
-            var cards = document.getElementsByClassName("mode");
-            for (var i = 0; i < cards.length; i++) {
-                cards[i].classList.toggle("selected", cards[i].getAttribute("data-key") === key);
-            }
-            document.getElementById("btn-play").disabled = false;
-            document.getElementById("select-hint").textContent = "Selected: " + CONFIG.modes[key].label;
+            var ul = document.getElementById("tab-bullets");
+            ul.innerHTML = "";
+            tab.bullets.forEach(function (b) {
+                var li = document.createElement("li");
+                li.textContent = b;
+                ul.appendChild(li);
+            });
+
+            var grid = document.getElementById("cards-grid");
+            grid.innerHTML = "";
+
+            tab.items.forEach(function (item) {
+                var ready = isReady(item);
+                var isSel = selectedItem && selectedItem.key === item.key;
+                var card = document.createElement("div");
+                card.className = "map-card" + (ready ? "" : " disabled") + (isSel ? " selected" : "");
+
+                var slicesHtml = item.slices.map(function (c, idx) {
+                    var grad = "linear-gradient(160deg," + c + ",rgba(10,15,24,0.85))";
+                    return '<div class="slice" style="background:' + grad + '" data-i="' + idx + '"></div>';
+                }).join("");
+
+                card.innerHTML =
+                    '<div class="slice-banner">' + slicesHtml + '</div>' +
+                    '<div class="card-footer">' +
+                        '<div>' +
+                            '<div class="card-title">' + item.label + '</div>' +
+                            '<div class="card-sub">' + item.sub + '</div>' +
+                        '</div>' +
+                        '<div class="checkbox">' + (isSel ? "✓" : "") + '</div>' +
+                    '</div>';
+
+                if (ready) {
+                    card.addEventListener("click", function () {
+                        selectedItem = item;
+                        document.getElementById("btn-play").disabled = false;
+                        document.getElementById("select-hint").textContent = "Selected: " + item.label + " (" + item.sub + ")";
+                        renderTab();
+                    });
+                }
+                grid.appendChild(card);
+            });
         }
 
         function clearTimers() {
@@ -409,14 +691,12 @@
         }
 
         function startSearch() {
-            if (!selectedMode) return;
-            var mode = CONFIG.modes[selectedMode];
+            if (!selectedItem) return;
             clearTimers();
-            document.getElementById("search-mode").textContent = "Mode: " + mode.label;
+            document.getElementById("search-mode").textContent = "Mode: " + selectedItem.label;
             show("screen-search");
 
-            var min = CONFIG.searchMinSeconds, max = CONFIG.searchMaxSeconds;
-            var duration = Math.round(min + Math.random() * (max - min));
+            var duration = Math.round(CONFIG.searchMinSeconds + Math.random() * (CONFIG.searchMaxSeconds - CONFIG.searchMinSeconds));
             var started = Date.now();
             var timerEl = document.getElementById("search-timer");
             timerEl.textContent = "00:00";
@@ -433,11 +713,8 @@
         }
 
         function matchFound() {
-            var mode = CONFIG.modes[selectedMode];
-            document.getElementById("found-mode").textContent = "Mode: " + mode.label;
+            document.getElementById("found-mode").textContent = "Mode: " + selectedItem.label;
             show("screen-found");
-            
-            // Spustí iba match found zvuk a stlmí ten druhý
             playMatchFound();
 
             var left = CONFIG.acceptSeconds;
@@ -453,19 +730,15 @@
                 txt.textContent = "You have " + Math.max(left, 0) + " seconds to accept.";
                 if (left <= 0) {
                     clearInterval(acceptTick);
-                    audioMatchFound.pause(); // Zastaví zvuk pri vypršaní
-                    audioMatchFound.currentTime = 0;
-                    showMessage("Match expired", "You did not accept in time. Search again when you are ready.");
+                    showMessage("Match Expired", "You did not accept in time. Search again when you are ready.");
                 }
             }, 1000);
         }
 
         function showMessage(title, text) {
             clearTimers();
-            audioMatchFound.pause();
-            audioMatchFound.currentTime = 0;
-            audioLetsRoll.pause();
-            audioLetsRoll.currentTime = 0;
+            audioMatchFound.pause(); audioMatchFound.currentTime = 0;
+            audioLetsRoll.pause(); audioLetsRoll.currentTime = 0;
             document.getElementById("msg-title").textContent = title;
             document.getElementById("msg-text").textContent = text;
             show("screen-message");
@@ -477,7 +750,7 @@
                     navigator.clipboard.writeText(text);
                     return;
                 }
-            } catch (e) { /* fall through */ }
+            } catch (e) {}
             try {
                 var ta = document.createElement("textarea");
                 ta.value = text;
@@ -487,36 +760,39 @@
                 ta.select();
                 document.execCommand("copy");
                 document.body.removeChild(ta);
-            } catch (e) { /* copy fallback */ }
+            } catch (e) {}
         }
 
         function accept() {
             clearTimers();
-            
-            // Okamžite zastaví match_found a prehraje iba lets_roll
             playLetsRoll();
-
-            var mode = CONFIG.modes[selectedMode];
-            var cmd = "connect " + mode.addr;
+            var cmd = "connect " + selectedItem.addr;
             document.getElementById("cmd-box").textContent = cmd;
             copyText(cmd);
             show("screen-launch");
 
-            // Opoźdené otvorenie hry o 600ms, aby sa lets_roll v pokoji dohrál
-            setTimeout(function() {
-                var url = "steam://run/" + CONFIG.appId + "//+connect%20" + mode.addr;
-                window.location.href = url;
+            setTimeout(function () {
+                window.location.href = "steam://run/" + CONFIG.appId + "//+connect%20" + selectedItem.addr;
             }, 600);
         }
+
+        // Tab switching
+        document.querySelectorAll(".mode-tab").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                activeTab = btn.getAttribute("data-tab");
+                document.querySelectorAll(".mode-tab").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                renderTab();
+            });
+        });
 
         document.getElementById("btn-play").addEventListener("click", startSearch);
         document.getElementById("btn-cancel").addEventListener("click", backToSelect);
         document.getElementById("btn-accept").addEventListener("click", accept);
         document.getElementById("btn-decline").addEventListener("click", function () {
-            audioMatchFound.pause();
-            audioMatchFound.currentTime = 0;
-            playLetsRoll(); // Alebo môžeš nechať bez zvuku, tu prehrá lets_roll pri odmietnutí
-            showMessage("Match declined", "You declined the match.");
+            playLetsRoll();
+            showMessage("Match Declined", "You declined the match.");
         });
         document.getElementById("btn-copy").addEventListener("click", function () {
             copyText(document.getElementById("cmd-box").textContent);
@@ -524,8 +800,11 @@
         document.getElementById("btn-again").addEventListener("click", backToSelect);
         document.getElementById("btn-msg-back").addEventListener("click", backToSelect);
 
-        buildModes();
+        // Preselect Hide & Seek in War Games so it's immediately testable
+        selectedItem = CONFIG.tabs.war_games.items[2];
+        document.getElementById("btn-play").disabled = false;
+        document.getElementById("select-hint").textContent = "Selected: " + selectedItem.label + " (" + selectedItem.sub + ")";
+        renderTab();
     </script>
-
 </body>
 </html>
