@@ -45,7 +45,7 @@
         .lobby {
             width: 100%;
             max-width: 1040px;
-            min-height: 660px;
+            height: 660px;
             background: var(--panel-bg);
             backdrop-filter: blur(10px);
             border: 1px solid var(--border);
@@ -64,6 +64,7 @@
             border-bottom: 1px solid var(--border);
             font-size: 13px;
             font-weight: 600;
+            flex-shrink: 0;
         }
         .topbar-left {
             display: flex;
@@ -120,6 +121,7 @@
             grid-template-columns: repeat(5, 1fr);
             background: rgba(28, 40, 58, 0.85);
             border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
         }
         .mode-tab {
             padding: 12px 10px;
@@ -146,18 +148,22 @@
             padding: 28px 34px 92px 34px;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
 
         .screen { display: none; }
-        .screen.active { display: flex; flex-direction: column; flex: 1; }
+        .screen.active { display: flex; flex-direction: column; flex: 1; height: 100%; }
 
         .desc-box {
             display: grid;
             grid-template-columns: 1.15fr 1fr;
             gap: 28px;
+            height: 122px;
+            flex-shrink: 0;
             padding-bottom: 20px;
             border-bottom: 1px solid var(--border);
             margin-bottom: 26px;
+            overflow: hidden;
         }
         .desc-box h2 {
             margin: 0 0 8px 0;
@@ -168,12 +174,12 @@
         .desc-box p {
             margin: 0;
             font-size: 13.5px;
-            line-height: 1.5;
+            line-height: 1.45;
             color: #b7c8dc;
         }
         .desc-bullets {
             list-style: none;
-            margin: 24px 0 0 0;
+            margin: 22px 0 0 0;
             padding: 0;
             font-size: 13px;
             line-height: 1.65;
@@ -189,9 +195,18 @@
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 12px;
-            align-items: stretch;
+            align-items: start;
+            min-height: 186px;
         }
         @media (max-width: 860px) {
+            .lobby {
+                height: auto;
+                min-height: 660px;
+            }
+            .desc-box {
+                height: auto;
+                overflow: visible;
+            }
             .cards-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
