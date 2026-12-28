@@ -121,7 +121,7 @@
 
         .mode-tabs {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             background: rgba(28, 40, 58, 0.9);
             border-bottom: 1px solid var(--border);
             flex-shrink: 0;
@@ -378,7 +378,6 @@
         <div class="mode-tabs" id="mode-tabs">
             <button class="mode-tab" data-tab="deathmatch" type="button">Deathmatch</button>
             <button class="mode-tab active" data-tab="war_games" type="button">War Games</button>
-            <button class="mode-tab" data-tab="casual" type="button">Casual</button>
             <button class="mode-tab" data-tab="wingman" type="button">Wingman</button>
             <button class="mode-tab" data-tab="competitive" type="button">Competitive</button>
         </div>
@@ -452,7 +451,7 @@
             var boxW = document.documentElement.clientWidth || window.innerWidth;
             var boxH = document.documentElement.clientHeight || window.innerHeight;
             var scale = Math.min(boxW / baseW, boxH / baseH) * 0.96;
-            var shiftUpPx = -8; /* cca 2 mm nahor v rámci iframe */
+            var shiftUpPx = -8;
             if ("zoom" in lobby.style) {
                 lobby.style.zoom = scale;
                 lobby.style.transform = "translateY(" + shiftUpPx + "px)";
@@ -475,26 +474,20 @@
                 deathmatch: {
                     label: "Deathmatch",
                     desc: "Fast-paced free-for-all or team combat with instant respawns and bonus weapon rotation.",
-                    bullets: ["Warm up your aim with zero downtime between engagements.", "Select any available server card below and press GO."],
-                    items: [{ key: "dm_ffa", label: "Deathmatch", sub: "Coming soon", addr: "ADRESA_DM", slices: ["#394b63", "#586f8c", "#2d3b4e", "#6d594c", "#425873"] }]
+                    bullets: ["Warm up your aim with zero downtime between engagements.", "Playit server slot #1 (replace addr with your tunnel)."],
+                    items: [{ key: "dm_ffa", label: "Deathmatch", sub: "FFA · Playit", addr: "147.185.221.26:00001", slices: ["#394b63", "#586f8c", "#2d3b4e", "#6d594c", "#425873"] }]
                 },
                 war_games: {
                     label: "War Games",
                     desc: "War has never been this fun! Don't be thrown by altered rules and dominate your enemies! When the shooting stops, vote on what to play next!",
-                    bullets: ["Each War Game features its own distinct ruleset.", "Check the loading screen or scoreboard for specific mode details."],
+                    bullets: ["Arms Race, Demolition and Hide & Seek are ready for your Playit tunnels.", "Check the loading screen or scoreboard for specific mode details."],
                     items: [
-                        { key: "arms_race", label: "Arms Race", sub: "Coming soon", addr: "ADRESA_AR", slices: ["#456178", "#7c6753", "#384d5e", "#8a7862", "#51697d"] },
-                        { key: "demolition", label: "Demolition", sub: "Coming soon", addr: "ADRESA_DEMO", slices: ["#6c5d4c", "#495d70", "#84725c", "#3a4959", "#5c6c7a"] },
+                        { key: "arms_race", label: "Arms Race", sub: "Gun progression", addr: "147.185.221.26:00002", slices: ["#456178", "#7c6753", "#384d5e", "#8a7862", "#51697d"] },
+                        { key: "demolition", label: "Demolition", sub: "Bomb & gun game", addr: "147.185.221.26:00003", slices: ["#6c5d4c", "#495d70", "#84725c", "#3a4959", "#5c6c7a"] },
                         { key: "hns", label: "Hide & Seek", sub: "5 min · Knife & Nades", addr: "147.185.221.26:49062", slices: ["#3e5c4d", "#6d5846", "#35495e", "#7d6854", "#47695a"] },
                         { key: "bunny_hop", label: "Bunny Hop", sub: "Coming soon", addr: "ADRESA_BHOP", slices: ["#4c6e8c", "#7d8b99", "#3c5770", "#9aa6b2", "#5b7d9c"] },
                         { key: "surf", label: "Surf", sub: "Coming soon", addr: "ADRESA_SURF", slices: ["#697c8f", "#8a6d55", "#4f657a", "#9c8268", "#5d748a"] }
                     ]
-                },
-                casual: {
-                    label: "Casual",
-                    desc: "Relaxed objective play with armor and defusal kits provided automatically.",
-                    bullets: ["Friendly fire is disabled for a smoother public experience.", "Pick a mode card below to queue."],
-                    items: [{ key: "retakes", label: "Retakes", sub: "5v5 · GO:COUNTER", addr: "147.185.221.214:33187", slices: ["#3e526b", "#78624e", "#4b6380", "#615144", "#35475c"] }]
                 },
                 wingman: {
                     label: "Wingman",
