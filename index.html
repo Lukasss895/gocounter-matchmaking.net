@@ -46,7 +46,7 @@
 
         .lobby {
             width: 965px;
-            height: 850px;
+            height: 785px;
             margin: auto;
             flex-shrink: 0;
             background: var(--panel-bg);
@@ -148,7 +148,7 @@
 
         .content {
             flex: 1;
-            padding: 28px 34px 92px 34px;
+            padding: 26px 34px 88px 34px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -161,11 +161,11 @@
             display: grid;
             grid-template-columns: 1.15fr 1fr;
             gap: 28px;
-            height: 136px;
+            height: 132px;
             flex-shrink: 0;
-            padding-bottom: 20px;
+            padding-bottom: 18px;
             border-bottom: 1px solid var(--border);
-            margin-bottom: 28px;
+            margin-bottom: 24px;
             overflow: hidden;
         }
         .desc-box h2 {
@@ -198,12 +198,12 @@
             grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 12px;
             align-items: start;
-            height: 210px;
+            height: 204px;
             flex-shrink: 0;
         }
         .map-card {
             width: 100%;
-            height: 210px;
+            height: 204px;
             background: rgba(24, 34, 49, 0.96);
             border: 1px solid rgba(255, 255, 255, 0.14);
             cursor: pointer;
@@ -223,7 +223,7 @@
             cursor: not-allowed;
         }
         .slice-banner {
-            height: 138px;
+            height: 132px;
             flex-shrink: 0;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -290,7 +290,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            height: 76px;
+            height: 72px;
             padding: 0 34px;
             display: flex;
             align-items: center;
@@ -448,10 +448,10 @@
         function fitLobby() {
             var lobby = document.getElementById("lobby");
             var baseW = 965;
-            var baseH = 850;
+            var baseH = 785;
             var boxW = document.documentElement.clientWidth || window.innerWidth;
             var boxH = document.documentElement.clientHeight || window.innerHeight;
-            var scale = Math.min(boxW / baseW, boxH / baseH) * 0.98;
+            var scale = Math.min(boxW / baseW, boxH / baseH) * 0.96;
             if ("zoom" in lobby.style) {
                 lobby.style.zoom = scale;
                 lobby.style.transform = "none";
