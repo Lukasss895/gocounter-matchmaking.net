@@ -451,7 +451,8 @@
             var baseH = 660;
             var boxW = document.documentElement.clientWidth || window.innerWidth;
             var boxH = document.documentElement.clientHeight || window.innerHeight;
-            var scale = Math.min(boxW / baseW, boxH / baseH, 1) * 0.86;
+            /* Presné prispôsobenie oknu s malým 2% okrajom, aby sa nikdy neorezal rám */
+            var scale = Math.min(boxW / baseW, boxH / baseH) * 0.98;
             if ("zoom" in lobby.style) {
                 lobby.style.zoom = scale;
                 lobby.style.transform = "none";
@@ -460,6 +461,9 @@
             }
         }
         window.addEventListener("resize", fitLobby);
+        if (window.ResizeObserver) {
+            new ResizeObserver(fitLobby).observe(document.documentElement);
+        }
         fitLobby();
 
         var CONFIG = {
