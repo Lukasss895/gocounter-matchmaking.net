@@ -45,7 +45,7 @@
         }
 
         .lobby {
-            width: 958px;
+            width: 942px;
             height: 742px;
             margin: auto;
             flex-shrink: 0;
@@ -447,16 +447,17 @@
     <script>
         function fitLobby() {
             var lobby = document.getElementById("lobby");
-            var baseW = 958;
+            var baseW = 942;
             var baseH = 742;
             var boxW = document.documentElement.clientWidth || window.innerWidth;
             var boxH = document.documentElement.clientHeight || window.innerHeight;
             var scale = Math.min(boxW / baseW, boxH / baseH) * 0.96;
+            var shiftUpPx = -8; /* cca 2 mm nahor v rámci iframe */
             if ("zoom" in lobby.style) {
                 lobby.style.zoom = scale;
-                lobby.style.transform = "none";
+                lobby.style.transform = "translateY(" + shiftUpPx + "px)";
             } else {
-                lobby.style.transform = "scale(" + scale + ")";
+                lobby.style.transform = "translateY(" + shiftUpPx + "px) scale(" + scale + ")";
             }
         }
         window.addEventListener("resize", fitLobby);
